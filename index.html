@@ -36,10 +36,12 @@
   .stat b{ font-weight:400; font-size:26px; letter-spacing:-.03em; color:var(--cobalt); flex:none; }
   .stat span{ font-size:11.5px; line-height:1.25; color:var(--muted); }
   .stage{ position:relative; margin:4px 0 0; overflow:hidden; touch-action:pan-y; -webkit-user-select:none; user-select:none; }
-  .book{ position:absolute; left:50%; top:10px; width:0; }
-  .leaf{ position:absolute; left:0; top:0; transform-origin:0 50%; transform-style:preserve-3d; -webkit-transform-style:preserve-3d; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+  .book{ position:absolute; left:50%; top:10px; width:0; will-change:transform; }
+  .leaf{ position:absolute; left:0; top:0; transform-origin:0 50%; transform-style:preserve-3d; -webkit-transform-style:preserve-3d; will-change:transform; touch-action:manipulation; cursor:pointer; -webkit-tap-highlight-color:transparent; }
   .leaf img{ position:absolute; inset:0; width:100%; height:100%; display:block; background:#fff; border:1px solid var(--line); border-radius:3px 10px 10px 3px; backface-visibility:hidden; -webkit-backface-visibility:hidden; -webkit-user-drag:none; }
   .leaf img.back{ transform:rotateY(180deg); border-radius:10px 3px 3px 10px; }
+  .leaf .shade{ position:absolute; inset:0; border-radius:3px 10px 10px 3px; background:linear-gradient(90deg, rgba(11,14,26,.28), rgba(11,14,26,0) 60%); opacity:0; pointer-events:none; backface-visibility:hidden; -webkit-backface-visibility:hidden; }
+  .clickme{ position:absolute; right:9%; bottom:13%; z-index:2; font:inherit; font-size:10.5px; line-height:1; color:#fff; background:var(--cobalt); border:0; border-radius:999px; padding:7px 12px; white-space:nowrap; backface-visibility:hidden; -webkit-backface-visibility:hidden; will-change:transform; cursor:pointer; }
   .ctrl{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 20px 6px; }
   .ctrl button{ font:inherit; font-size:15px; border-radius:999px; padding:10px 16px; border:1px solid var(--line); background:#fff; color:var(--ink); }
   .ctrl button.go{ background:var(--cobalt); border-color:var(--cobalt); color:#fff; }
@@ -77,11 +79,11 @@
 </div>
 <div class="wrap">
   <div class="stage" id="stage"><div class="book" id="book">
-    <div class="leaf" id="leafB"><img src="assets/brochure-3.jpg" alt="TestPrep brochure, page 3" data-p="2"><img class="back" src="assets/brochure-4.jpg" alt="TestPrep brochure, back cover" data-p="3"></div>
-    <div class="leaf" id="leafA"><img src="assets/brochure-1.jpg" alt="TestPrep brochure, cover" data-p="0"><img class="back" src="assets/brochure-2.jpg" alt="TestPrep brochure, page 2" data-p="1"></div>
+    <div class="leaf" id="leafB"><img src="assets/brochure-3.jpg" alt="TestPrep brochure, page 3" data-p="2"><span class="shade"></span><img class="back" src="assets/brochure-4.jpg" alt="TestPrep brochure, back cover" data-p="3"></div>
+    <div class="leaf" id="leafA"><img src="assets/brochure-1.jpg" alt="TestPrep brochure, cover" data-p="0"><span class="shade"></span><button class="clickme" id="clickme">Click me!</button><img class="back" src="assets/brochure-2.jpg" alt="TestPrep brochure, page 2" data-p="1"></div>
   </div></div>
-  <div class="ctrl"><button id="bk" disabled>← Back</button><div class="dots" id="dots"><i></i><i></i><i></i></div><button id="fw" class="go">Open it →</button></div>
-  <p class="hint" id="hint">Tap the cover to open the brochure</p>
+  <div class="ctrl"><button id="bk" disabled>← Back</button><div class="dots" id="dots"><i></i><i></i><i></i></div><button id="fw" class="go" disabled>Turn the page →</button></div>
+  <p class="hint" id="hint">Open the brochure to see inside</p>
 </div>
 
 <div class="lb" id="lb" role="dialog" aria-label="Brochure page">
@@ -103,7 +105,7 @@
       bk=document.getElementById('bk'), fw=document.getElementById('fw'), dots=document.getElementById('dots').children, pg=document.getElementById('pg'), hint=document.getElementById('hint'),
       srcs=['assets/brochure-1.jpg','assets/brochure-2.jpg','assets/brochure-3.jpg','assets/brochure-4.jpg'], n=4,
       state=0, pw=0, S=1, busy=false, intro=null;
-  var LABEL=['Cover','Pages 2 and 3','Back cover'], HINT=['Tap the cover to open the brochure','Tap a page to read it','Tap the page to read it'], FW=['Open it →','Turn the page →',''];
+  var LABEL=['Cover','Pages 2 and 3','Back cover'], HINT=['Open the brochure to see inside','Tap a page to read it','Tap the page to read it'], FW=['','Turn the page →',''];
 
   // A real booklet: one sheet folded once. Leaf A = cover + page 2, leaf B = page 3 + back cover, both hinged on the spine.
   function size(){
@@ -118,20 +120,22 @@
   function target(){ return { x: state===0 ? -pw*S/2 : state===2 ? pw*S/2 : 0, scale: state===1 ? 1 : S, ra: state>0 ? -180 : 0, rb: state>1 ? -180 : 0 }; }
   function rest(){ A.style.zIndex=state<2?2:1; B.style.zIndex=state<2?1:2; }
   function ui(){
-    pg.textContent=LABEL[state]; hint.textContent=HINT[state]; bk.disabled=state===0; fw.disabled=state===2; if(FW[state]) fw.textContent=FW[state];
+    pg.textContent=LABEL[state]; hint.textContent=HINT[state]; bk.disabled=state===0; fw.disabled=state!==1; if(FW[state]) fw.textContent=FW[state];
     [].forEach.call(dots,function(d,k){ d.classList.toggle('on',k===state); });
   }
   function pose(dur, leaf){
     var t=target(); ui();
     if(!G){ book.style.transform='translateX('+t.x+'px) scale('+t.scale+')'; A.style.transform='perspective(1600px) rotateY('+t.ra+'deg)'; B.style.transform='perspective(1600px) rotateY('+t.rb+'deg)'; rest(); return; }
-    if(!dur || !motion){ G.set(book,{x:t.x,scale:t.scale}); G.set(A,{rotationY:t.ra,transformPerspective:1600}); G.set(B,{rotationY:t.rb,transformPerspective:1600}); rest(); return; }
+    if(!dur || !motion){ G.set(book,{x:t.x,scale:t.scale,force3D:true}); G.set(A,{rotationY:t.ra,transformPerspective:1600,force3D:true}); G.set(B,{rotationY:t.rb,transformPerspective:1600,force3D:true}); rest(); return; }
     busy=true; leaf.style.zIndex=3;
-    G.timeline({defaults:{duration:dur,ease:'power2.inOut'},onComplete:function(){ rest(); busy=false; }})
-      .to(book,{x:t.x,scale:t.scale},0)
-      .to(A,{rotationY:t.ra,transformPerspective:1600},0)
-      .to(B,{rotationY:t.rb,transformPerspective:1600},0);
+    var sh=leaf.querySelector('.shade');
+    G.timeline({onComplete:function(){ rest(); busy=false; }})
+      .to(book,{x:t.x,scale:t.scale,duration:dur,ease:'power3.inOut',force3D:true},0)
+      .to(leaf,{rotationY:leaf===A?t.ra:t.rb,duration:dur,ease:'power3.inOut',force3D:true},0)
+      .to(sh,{opacity:1,duration:dur/2,ease:'sine.in'},0)
+      .to(sh,{opacity:0,duration:dur/2,ease:'sine.out'},dur/2);
   }
-  function turn(d){ var s=state+d; if(busy||s<0||s>2) return; if(G){ if(intro) intro.progress(1); G.killTweensOf([A,B,book]); } var leaf=(d>0?state:s)===0?A:B; state=s; pose(.95,leaf); }
+  function turn(d){ var s=state+d; if(busy||s<0||s>2) return; if(G){ if(intro) intro.progress(1); G.killTweensOf([A,B,book]); } var leaf=(d>0?state:s)===0?A:B; state=s; pose(.75,leaf); }
   fw.onclick=function(){ turn(1); }; bk.onclick=function(){ turn(-1); };
   addEventListener('keydown',function(e){ if(open>-1){ if(e.key==='Escape') hide(); return; } if(e.key==='ArrowRight') turn(1); if(e.key==='ArrowLeft') turn(-1); });
 
@@ -142,8 +146,8 @@
   stage.addEventListener('pointercancel',function(){ x0=null; });
   stage.addEventListener('click',function(e){
     if(moved||busy){ moved=false; return; }
-    var im=e.target.closest('.leaf img'); if(!im) return;
-    if(state===0) turn(1); else show(+im.getAttribute('data-p'), im, 0);
+    var im=e.target.closest('.leaf img'), cm=e.target.closest('.clickme'); if(!im&&!cm) return;
+    if(cm||state===0) turn(1); else show(+im.getAttribute('data-p'), im, 0);
   });
 
   // Reading view: the tapped page grows from where it sits.
@@ -166,6 +170,7 @@
   document.getElementById('next').onclick=function(){ if(open<n-1) show(open+1,null,1); };
 
   size(); addEventListener('resize',size);
+  srcs.forEach(function(u){ var i=new Image(); i.src=u; if(i.decode) i.decode().catch(function(){}); });
   if(!motion) return;
 
   // Entrance: headline rises word by word, figures count up, the booklet lands and its cover lifts once.
@@ -176,9 +181,9 @@
     .to(v,{a:280,b:162,duration:1.1,ease:'power2.out',onUpdate:function(){ num.textContent='+'+Math.round(v.a); cnt.textContent=Math.round(v.b)+'+'; }},'<')
     .from('#stage',{y:50,duration:.7,ease:'back.out(1.3)'},'-=1')
     .from('#bar',{yPercent:100,duration:.5},'-=.6')
-    .to(A,{rotationY:-32,duration:.45,ease:'power2.out'},'+=.1')
-    .to(A,{rotationY:0,duration:.6,ease:'power2.inOut'});
-  G.to('#cta',{scale:1.03,duration:.9,ease:'sine.inOut',repeat:-1,yoyo:true,delay:3});
+    .to(A,{rotationY:-28,duration:.4,ease:'power2.out',force3D:true},'+=.1')
+    .to(A,{rotationY:0,duration:.5,ease:'power2.inOut',force3D:true});
+  G.to('#clickme',{scale:1.1,duration:.7,ease:'sine.inOut',repeat:-1,yoyo:true,delay:2.2,force3D:true});
 })();
 </script>
 </body>
