@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>CNDJ students, see you very soon. | TestPrep</title>
+<meta name="description" content="The SAT course at Jamhour starts December 22. Open the TestPrep brochure and message us on WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TestPrep">
+<meta property="og:title" content="CNDJ students, see you very soon.">
+<meta property="og:description" content="The SAT course at Jamhour starts December 22. Open the brochure and message us on WhatsApp.">
+<meta property="og:url" content="https://karimfattahhh.github.io/testprep-jamhour/">
+<meta property="og:image" content="https://karimfattahhh.github.io/testprep-jamhour/assets/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B1E5C">
+<style>
+  :root{ --bg:#FBFBFC; --ink:#0B0E1A; --muted:#5E6377; --faint:#6E7386; --line:#E4E6EE; --cobalt:#1740A9; --navy:#0B1E5C; --orange:#FF963E; --pale:#C9D3F2; }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html,body{ height:100%; }
+  body{ font-family:Arial, Helvetica, sans-serif; color:var(--ink); background:var(--bg); -webkit-font-smoothing:antialiased;
+    display:flex; flex-direction:column; min-height:100dvh;
+    background:radial-gradient(circle at 90% 0%, rgba(23,64,169,.10) 0, rgba(23,64,169,0) 380px), var(--bg); }
+  header{ display:flex; align-items:center; justify-content:space-between; padding:16px 20px 10px; max-width:560px; width:100%; margin:0 auto; }
+  header img{ height:24px; display:block; }
+  header span{ font-size:13px; color:var(--faint); }
+  h1{ font-weight:400; font-size:30px; line-height:1.05; letter-spacing:-.03em; padding:6px 20px 0; max-width:560px; width:100%; margin:0 auto; }
+  h1 em{ font-style:normal; color:var(--cobalt); }
+  .sub{ font-size:15.5px; line-height:1.4; color:var(--muted); padding:8px 20px 14px; max-width:560px; width:100%; margin:0 auto; }
+  .swipe{ display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; padding:0 20px; flex:none; max-width:560px; width:100%; margin:0 auto; }
+  .swipe::-webkit-scrollbar{ display:none; }
+  .swipe img{ flex:0 0 86%; width:86%; scroll-snap-align:center; display:block; border-radius:14px; border:1px solid var(--line); background:#fff; }
+  .dots{ display:flex; justify-content:center; gap:8px; padding:14px 0 6px; }
+  .dots button{ width:8px; height:8px; border-radius:50%; background:#D3D7E3; border:0; padding:0; }
+  .dots button.on{ background:var(--cobalt); }
+  .hint{ text-align:center; font-size:13px; color:var(--faint); padding-bottom:120px; }
+  .bar{ position:fixed; left:0; right:0; bottom:0; background:var(--navy); padding:12px 16px calc(12px + env(safe-area-inset-bottom)); }
+  .bar div{ max-width:528px; margin:0 auto; }
+  .bar p{ color:var(--pale); font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; text-align:center; margin-bottom:8px; }
+  .bar a{ display:block; text-align:center; text-decoration:none; background:#fff; color:var(--navy); border-radius:999px; padding:15px 18px; font-size:17px; }
+  .bar a b{ font-weight:400; color:var(--cobalt); }
+</style>
+</head>
+<body>
+<header><img src="assets/testprep.svg" alt="TestPrep"><span id="pg">1 of 4</span></header>
+<h1>CNDJ students, <em>see you very soon.</em></h1>
+<p class="sub">The SAT course at Jamhour starts December 22. Swipe through the brochure.</p>
+<div class="swipe" id="swipe">
+  <img src="assets/brochure-1.jpg" alt="TestPrep brochure, page 1" width="917" height="1300">
+  <img src="assets/brochure-2.jpg" alt="TestPrep brochure, page 2" loading="lazy" width="917" height="1300">
+  <img src="assets/brochure-3.jpg" alt="TestPrep brochure, page 3" loading="lazy" width="917" height="1300">
+  <img src="assets/brochure-4.jpg" alt="TestPrep brochure, page 4" loading="lazy" width="917" height="1300">
+</div>
+<div class="dots" id="dots"></div>
+<p class="hint">Swipe to turn the page</p>
+<div class="bar"><div>
+  <p>Seats are limited</p>
+  <a href="https://wa.me/96171258999?text=Hello%20TestPrep%2C%20I%20am%20a%20CNDJ%20student%20and%20I%20would%20like%20to%20know%20more%20about%20the%20SAT%20course.">Send us a message · <b>71 258 999</b></a>
+</div></div>
+<script>
+(function(){
+  var sw=document.getElementById('swipe'), dots=document.getElementById('dots'), pg=document.getElementById('pg'), im=sw.children, n=im.length;
+  for(var k=0;k<n;k++){ (function(k){ var d=document.createElement('button'); d.setAttribute('aria-label','Page '+(k+1));
+    d.onclick=function(){ im[k].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'}); }; dots.appendChild(d); })(k); }
+  function mark(){ var mid=sw.scrollLeft+sw.clientWidth/2, c=0, best=1e9;
+    for(var k=0;k<n;k++){ var m=im[k].offsetLeft-sw.offsetLeft+im[k].clientWidth/2, d=Math.abs(m-mid); if(d<best){best=d;c=k;} }
+    pg.textContent=(c+1)+' of '+n; [].forEach.call(dots.children,function(d,k){ d.classList.toggle('on',k===c); }); }
+  sw.addEventListener('scroll',mark,{passive:true}); mark();
+})();
+</script>
+</body>
+</html>
