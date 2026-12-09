@@ -19,7 +19,6 @@
 <style>
   :root{ --bg:#FBFBFC; --ink:#0B0E1A; --muted:#5E6377; --faint:#6E7386; --line:#E4E6EE; --cobalt:#1740A9; --navy:#0B1E5C; --orange:#FF963E; --pale:#C9D3F2; }
   *{ box-sizing:border-box; margin:0; padding:0; }
-  html,body{ height:100%; }
   body{ font-family:Arial, Helvetica, sans-serif; color:var(--ink); background:var(--bg); -webkit-font-smoothing:antialiased;
     display:flex; flex-direction:column; min-height:100dvh;
     background:radial-gradient(circle at 90% 0%, rgba(23,64,169,.10) 0, rgba(23,64,169,0) 380px), var(--bg); }
@@ -31,11 +30,12 @@
   .sub{ font-size:15.5px; line-height:1.4; color:var(--muted); padding:8px 20px 14px; max-width:560px; width:100%; margin:0 auto; }
   .swipe{ display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; padding:0 20px; flex:none; max-width:560px; width:100%; margin:0 auto; }
   .swipe::-webkit-scrollbar{ display:none; }
-  .swipe img{ flex:0 0 86%; width:86%; scroll-snap-align:center; display:block; border-radius:14px; border:1px solid var(--line); background:#fff; }
+  .swipe{ align-items:flex-start; }
+  .swipe img{ --w:max(78%, min(86%, calc((100svh - 345px) * .705))); flex:0 0 var(--w); width:var(--w); height:auto; aspect-ratio:917/1300; scroll-snap-align:center; display:block; border-radius:14px; border:1px solid var(--line); background:#fff; }
   .dots{ display:flex; justify-content:center; gap:8px; padding:14px 0 6px; }
   .dots button{ width:8px; height:8px; border-radius:50%; background:#D3D7E3; border:0; padding:0; }
   .dots button.on{ background:var(--cobalt); }
-  .hint{ text-align:center; font-size:13px; color:var(--faint); padding-bottom:120px; }
+  .hint{ text-align:center; font-size:13px; color:var(--faint); padding-bottom:calc(112px + env(safe-area-inset-bottom)); }
   .bar{ position:fixed; left:0; right:0; bottom:0; background:var(--navy); padding:12px 16px calc(12px + env(safe-area-inset-bottom)); }
   .bar div{ max-width:528px; margin:0 auto; }
   .bar p{ color:var(--pale); font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; text-align:center; margin-bottom:8px; }
